@@ -129,6 +129,7 @@ export type Comment = {
   highlighted: boolean;
   replyToId: string | null;
   likes: number;
+  dislikes: number;
   replies: number;
 };
 
@@ -201,7 +202,18 @@ export type UploadStudioSeed = {
   steps: string[];
   readinessChecklist: string[];
   categories: string[];
-  visibilityOptions: string[];
+  visibilityOptions: Array<{
+    label: string;
+    description: string;
+  }>;
+  targetLengths: number[];
+  toneOptions: string[];
+  visualStyles: Array<{
+    id: string;
+    label: string;
+    description: string;
+    accentClass: string;
+  }>;
   extractedClaims: string[];
   extractedLimitations: string[];
 };

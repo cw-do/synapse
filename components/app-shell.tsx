@@ -13,6 +13,11 @@ type AppShellProps = {
 export function AppShell({ children }: AppShellProps) {
   const pathname = usePathname();
   const showAdminSection = pathname.startsWith("/admin/moderation");
+  const isAuthRoute = pathname === "/sign-in" || pathname === "/sign-up";
+
+  if (isAuthRoute) {
+    return <div className="mx-auto flex min-h-screen w-full max-w-[1680px] items-center justify-center px-6 py-10">{children}</div>;
+  }
 
   return (
     <div className="min-h-screen">
@@ -65,15 +70,15 @@ export function AppShell({ children }: AppShellProps) {
             >
               <Bell size={18} />
             </button>
-            <div className="flex items-center gap-3 rounded-full border border-border bg-surface px-3 py-2">
+            <Link href="/settings" className="flex items-center gap-3 rounded-full border border-border bg-surface px-3 py-2 transition hover:border-accent">
               <div className="flex h-9 w-9 items-center justify-center rounded-full bg-surface-strong text-accent-strong">
                 <UserRound size={18} />
               </div>
               <div className="hidden pr-2 sm:block">
-                <div className="text-sm font-medium">Demo Researcher</div>
-                <div className="text-xs text-muted">Viewer Mode</div>
+                <div className="text-sm font-medium">Account</div>
+                <div className="text-xs text-muted">Profile settings</div>
               </div>
-            </div>
+            </Link>
           </div>
         </div>
       </header>

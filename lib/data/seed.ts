@@ -312,6 +312,7 @@ export const comments: Comment[] = [
     highlighted: true,
     replyToId: null,
     likes: 128,
+    dislikes: 4,
     replies: 8,
   },
   {
@@ -328,6 +329,7 @@ export const comments: Comment[] = [
     highlighted: false,
     replyToId: "comment-1",
     likes: 82,
+    dislikes: 1,
     replies: 2,
   },
   {
@@ -344,6 +346,7 @@ export const comments: Comment[] = [
     highlighted: false,
     replyToId: null,
     likes: 41,
+    dislikes: 3,
     replies: 3,
   },
   {
@@ -360,6 +363,7 @@ export const comments: Comment[] = [
     highlighted: true,
     replyToId: null,
     likes: 67,
+    dislikes: 2,
     replies: 5,
   },
 ];
@@ -618,7 +622,48 @@ export const uploadStudioSeed: UploadStudioSeed = {
     "Visibility settings ready",
   ],
   categories: ["AI/ML", "Biology", "Materials", "Neuroscience"],
-  visibilityOptions: ["Public demo feed", "Institution only", "Draft preview"],
+  visibilityOptions: [
+    {
+      label: "Public",
+      description: "Visible in discovery, profiles, and paper search.",
+    },
+    {
+      label: "Unlisted",
+      description: "Shareable by direct link while hidden from discovery.",
+    },
+    {
+      label: "Private",
+      description: "Only visible to you and invited collaborators.",
+    },
+  ],
+  targetLengths: [15, 30, 45],
+  toneOptions: ["Curious and engaging", "Technical and rigorous", "Investor-ready"],
+  visualStyles: [
+    {
+      id: "default",
+      label: "Default",
+      description: "Balanced narration with research-first framing.",
+      accentClass: "from-blue-500/18 to-cyan-400/18",
+    },
+    {
+      id: "clean",
+      label: "Clean",
+      description: "Minimal overlays and quieter motion for clarity.",
+      accentClass: "from-slate-500/16 to-slate-200/12",
+    },
+    {
+      id: "bold",
+      label: "Bold",
+      description: "Higher contrast pacing for feed-first reach.",
+      accentClass: "from-indigo-500/18 to-fuchsia-400/16",
+    },
+    {
+      id: "illustrated",
+      label: "Illustrated",
+      description: "Graphic overlays for concept-heavy explanations.",
+      accentClass: "from-amber-400/20 to-emerald-400/18",
+    },
+  ],
   extractedClaims: [
     "Improves ranking quality for review candidates",
     "Maintains throughput by focusing on uncertain outputs",

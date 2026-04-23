@@ -184,3 +184,64 @@ Decision:
 
 Impact:
 The repo now has a local-first deployment path that mirrors the intended VPS topology, reducing drift between laptop testing and later server setup.
+
+## 2026-04-23 - Windows local Docker prerequisite note
+Context:
+The Phase 12 scaffold is aimed at a Linux VPS, but local validation for this repo is currently happening from Windows with WSL installed.
+
+Decision:
+- Documented that local `docker compose up --build` on Windows depends on Docker Desktop's Linux engine being up before Compose can talk to the daemon
+- Added a short README troubleshooting flow based on `wsl -l -v`, `docker context ls`, and `docker version`
+
+Impact:
+Local startup guidance now distinguishes repo-level container config from host-level Docker Desktop issues, which reduces false alarms when the compose stack itself is valid.
+
+## 2026-04-23 - Production transition baseline
+Context:
+The initial repository was intentionally scoped as a polished demo with seeded data and simulated actions, but the product direction has now expanded to require real users, uploads, comments, profiles, labs, favorites, playlists, and production persistence.
+
+Decision:
+- Transition the repo from demo-only planning to a production-capable v1 roadmap
+- Keep the existing Next.js App Router codebase as the primary app runtime rather than introducing a separate backend service now
+- Use PostgreSQL as the production source of truth and S3-compatible object storage for uploaded PDFs and derived assets
+- Treat the existing seeded UI as transitional scaffolding that will be replaced route by route
+
+Impact:
+The project can now evolve incrementally from the existing interface work into a real application without a framework rewrite, while the planning docs and task list reflect the actual product scope.
+
+## 2026-04-23 - Phase 13 concept-aligned route polish
+Context:
+Before adding production persistence, the current upload and discussion routes still felt noticeably flatter than the provided concept frames, especially around short customization controls and discussion engagement affordances.
+
+Decision:
+- Reworked the upload route to use a less redundant stepper and to expose concept-aligned short controls for target length, tone, and visual styles
+- Updated the upload sidebar and source card so the page reads more like a creator workflow and less like a static dashboard
+- Rebuilt the paper discussion thread with clearer threading, highlighted critiques, and visible like/dislike/reply controls
+
+Impact:
+The current seeded product surface better matches the intended "science creator platform" feel while the repo transitions toward real persistence and user actions.
+
+## 2026-04-23 - Phase 14 persistence foundation
+Context:
+The repo needed a real substrate for the production transition before auth, uploads, comments, or playlists could be implemented honestly.
+
+Decision:
+- Added Drizzle ORM with a first-pass PostgreSQL schema covering users, sessions, profiles, CV entries, labs, papers, paper assets, upload jobs, comments, favorites, playlists, follows, analytics, and moderation
+- Added local environment validation plus shared Postgres and S3-compatible storage clients
+- Extended Docker Compose to include PostgreSQL and MinIO with service health checks and local bucket initialization
+- Generated the initial SQL migration and documented seeded route data as transitional fallback only
+
+Impact:
+Later product phases can now build on a concrete persistence layer instead of expanding the mock-data surface further, while local development more closely matches the intended VPS topology.
+
+## 2026-04-23 - Phase 15 initial auth model
+Context:
+Once Postgres and the schema were in place, the next blocking product capability was account ownership so uploads, settings, and future comments could belong to real users.
+
+Decision:
+- Implemented custom email/password auth inside the existing Next.js app using the `users` and `sessions` tables rather than adding an external auth provider first
+- Added sign-up and sign-in routes, bcrypt-based password hashing, session-cookie issuance, and sign-out
+- Added a protected settings page as the first authenticated surface and wired profile updates into both `users` and `author_profiles`
+
+Impact:
+The product now has a real account foundation that later upload ownership, comments, favorites, playlists, and lab management can attach to without changing architecture again.
