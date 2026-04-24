@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { followEntityAction } from "@/app/actions/engagement";
 import { Chip } from "@/components/ui/chip";
 import type { Lab } from "@/lib/data/types";
 
@@ -17,14 +18,7 @@ export function LabProfileHero({ lab }: LabProfileHeroProps) {
       <div className="px-8 pb-8 pt-0 lg:px-10 lg:pb-10">
         <div className="-mt-14 grid gap-6 xl:grid-cols-[150px_minmax(0,1fr)_minmax(260px,0.7fr)]">
           <div className="relative h-32 w-32 overflow-hidden rounded-[32px] border-4 border-white bg-white shadow-xl shadow-cyan-950/10">
-            <Image
-              src={lab.groupImageUrl}
-              alt={lab.name}
-              fill
-              className="object-cover"
-              sizes="128px"
-              priority={lab.id === "open-materials-discovery-lab"}
-            />
+            <Image src={lab.groupImageUrl} alt={lab.name} fill className="object-cover" sizes="128px" priority={lab.id === "open-materials-discovery-lab"} />
           </div>
 
           <div className="max-w-4xl">
@@ -37,9 +31,7 @@ export function LabProfileHero({ lab }: LabProfileHeroProps) {
                 </Chip>
               ) : null}
             </div>
-            <p className="mt-3 text-base text-muted">
-              {lab.institution} · PI {lab.piName}
-            </p>
+            <p className="mt-3 text-base text-muted">{lab.institution} / PI {lab.piName}</p>
             <p className="mt-4 max-w-4xl text-base leading-7 text-muted">{lab.description}</p>
             <div className="mt-5 flex flex-wrap gap-2">
               {lab.tags.map((tag) => (
@@ -57,21 +49,17 @@ export function LabProfileHero({ lab }: LabProfileHeroProps) {
               <div>Collaborations: {lab.collaborationCount}</div>
             </div>
             <div className="mt-6 flex flex-wrap gap-3">
-              <button type="button" className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white">
-                Follow
-              </button>
-              <button
-                type="button"
-                className="rounded-full border border-border-strong bg-white px-4 py-2 text-sm font-semibold"
-              >
-                Contact
-              </button>
-              <button
-                type="button"
-                className="rounded-full border border-border-strong bg-white px-4 py-2 text-sm font-semibold"
-              >
-                View Website
-              </button>
+              <form action={followEntityAction}>
+                <input type="hidden" name="targetType" value="lab" />
+                <input type="hidden" name="targetId" value={lab.id} />
+                <input type="hidden" name="redirectPath" value={`/labs/${lab.id}`} />
+                <button type="submit" className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white">
+                  Follow lab
+                </button>
+              </form>
+              <a href="/settings" className="rounded-full border border-border-strong bg-white px-4 py-2 text-sm font-semibold">
+                Manage lab
+              </a>
             </div>
           </div>
         </div>

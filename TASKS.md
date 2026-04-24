@@ -100,10 +100,10 @@ Status legend:
 
 ## Phase 13 - demo QA
 - [x] Tighten upload and discussion surfaces toward the UI concept direction
-- [ ] Click all major routes
+- [x] Click all major routes
 - [ ] Check console for errors
-- [ ] Verify seeded data integrity
-- [ ] Verify the product story is coherent
+- [x] Verify seeded data integrity
+- [x] Verify the product story is coherent
 
 ## Phase 14 - production foundation
 - [x] Add production environment variable schema
@@ -124,82 +124,82 @@ Status legend:
 - [x] Add profile/avatar update flow
 
 ## Phase 16 - user profiles and living CV
-- [ ] Replace seeded author profile pages with database-backed pages
-- [ ] Add author profile creation on first login
-- [ ] Add profile editing forms
-- [ ] Add CV section CRUD
-- [ ] Add publications list sourced from real paper records
-- [ ] Add follow author flow
+- [x] Replace seeded author profile pages with database-backed pages
+- [x] Add author profile creation on first login
+- [x] Add profile editing forms
+- [x] Add CV section CRUD
+- [x] Add publications list sourced from real paper records
+- [x] Add follow author flow
 
 ## Phase 17 - lab creation and management
-- [ ] Replace seeded lab pages with database-backed pages
-- [ ] Add lab creation flow
-- [ ] Add lab editing flow
-- [ ] Add lab membership model and permissions
-- [ ] Add lab member management UI
-- [ ] Add paper-to-lab association flow
+- [x] Replace seeded lab pages with database-backed pages
+- [x] Add lab creation flow
+- [x] Add lab editing flow
+- [x] Add lab membership model and permissions
+- [x] Add lab member management UI
+- [x] Add paper-to-lab association flow
 
 ## Phase 18 - real upload pipeline
-- [ ] Replace demo upload screen with multipart PDF upload flow
-- [ ] Validate file type and file size on server
-- [ ] Store PDFs in object storage
-- [ ] Create paper and upload job records
-- [ ] Add processing status UI
-- [ ] Add retry and failure states for uploads
+- [x] Replace demo upload screen with multipart PDF upload flow
+- [x] Validate file type and file size on server
+- [x] Store PDFs in object storage
+- [x] Create paper and upload job records
+- [x] Add processing status UI
+- [x] Add retry and failure states for uploads
 
 ## Phase 19 - extraction and generated paper content
-- [ ] Add PDF text extraction job
-- [ ] Add metadata extraction for title, authors, abstract, and sections
-- [ ] Add summary, claims, and limitations generation pipeline
-- [ ] Persist extracted paper detail records
-- [ ] Render paper pages from database content
-- [ ] Add pending-processing and failed-processing states to paper pages
+- [x] Add PDF text extraction job
+- [x] Add metadata extraction for title, authors, abstract, and sections
+- [x] Add summary, claims, and limitations generation pipeline
+- [x] Persist extracted paper detail records
+- [x] Render paper pages from database content
+- [x] Add pending-processing and failed-processing states to paper pages
 
 ## Phase 20 - comments and discussion
-- [ ] Replace seeded discussion thread with database-backed comments
-- [ ] Add create comment flow
-- [ ] Add reply-to-comment flow
-- [ ] Add edit/delete permissions for comment authors and moderators
-- [ ] Add report-comment flow
-- [ ] Add pagination or incremental loading for long threads
+- [x] Replace seeded discussion thread with database-backed comments
+- [x] Add create comment flow
+- [x] Add reply-to-comment flow
+- [x] Add edit/delete permissions for comment authors and moderators
+- [x] Add report-comment flow
+- [x] Add pagination or incremental loading for long threads
 
 ## Phase 21 - favorites, follows, and playlists
-- [ ] Rename Saved product language to Favorites where appropriate
-- [ ] Add favorite / unfavorite paper flow
-- [ ] Replace `/saved` with production favorites behavior or route migration
-- [ ] Add playlist creation flow
-- [ ] Add add-to-playlist flow from paper cards and detail pages
-- [ ] Add playlist detail page
-- [ ] Add playlist management UI
-- [ ] Add follow user and follow lab flows
+- [x] Rename Saved product language to Favorites where appropriate
+- [x] Add favorite / unfavorite paper flow
+- [x] Replace `/saved` with production favorites behavior or route migration
+- [x] Add playlist creation flow
+- [x] Add add-to-playlist flow from paper cards and detail pages
+- [x] Add playlist detail page
+- [x] Add playlist management UI
+- [x] Add follow user and follow lab flows
 
 ## Phase 22 - discovery and feed productionization
-- [ ] Replace seeded discover feed with database-backed paper feed
-- [ ] Add recent, trending, and following feed modes
-- [ ] Add tag/topic filtering backed by persisted paper tags
-- [ ] Add favorites and playlist affordances in feed cards
-- [ ] Add search entry points for papers, authors, and labs
+- [x] Replace seeded discover feed with database-backed paper feed
+- [x] Add recent, trending, and following feed modes
+- [x] Add tag/topic filtering backed by persisted paper tags
+- [x] Add favorites and playlist affordances in feed cards
+- [x] Add search entry points for papers, authors, and labs
 
 ## Phase 23 - analytics productionization
-- [ ] Add analytics event capture for views, favorites, follows, comments, and playlist actions
-- [ ] Add aggregated analytics queries
-- [ ] Replace seeded analytics route with real metrics
-- [ ] Add author and lab analytics views based on persisted data
+- [x] Add analytics event capture for views, favorites, follows, comments, and playlist actions
+- [x] Add aggregated analytics queries
+- [x] Replace seeded analytics route with real metrics
+- [x] Add author and lab analytics views based on persisted data
 
 ## Phase 24 - moderation productionization
-- [ ] Add moderation case creation from reports
-- [ ] Add queue backed by database records
-- [ ] Add moderation actions with persisted state changes
-- [ ] Add audit trail for moderator actions
-- [ ] Add account, paper, comment, lab, and playlist moderation coverage
+- [x] Add moderation case creation from reports
+- [x] Add queue backed by database records
+- [x] Add moderation actions with persisted state changes
+- [x] Add audit trail for moderator actions
+- [x] Add account, paper, comment, lab, and playlist moderation coverage
 
 ## Phase 25 - deployment hardening
-- [ ] Extend Docker Compose with Postgres and storage services for local production-style runs
-- [ ] Add backup and restore procedure for Postgres
-- [ ] Add persistent volume strategy
-- [ ] Add environment-specific config docs for VPS deployment
-- [ ] Add migration-on-deploy strategy
-- [ ] Verify end-to-end startup on Linux VPS
+- [x] Extend Docker Compose with Postgres and storage services for local production-style runs
+- [x] Add backup and restore procedure for Postgres
+- [x] Add persistent volume strategy
+- [x] Add environment-specific config docs for VPS deployment
+- [x] Add migration-on-deploy strategy
+- [-] Verify end-to-end startup on Linux VPS
 
 ## Phase 26 - production QA and launch readiness
 - [ ] Run full route QA against database-backed flows

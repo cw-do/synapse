@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 import { AppShell } from "@/components/app-shell";
+import { getSessionUser } from "@/lib/auth/session";
 
 const plexSans = IBM_Plex_Sans({
   variable: "--font-plex-sans",
@@ -20,18 +21,20 @@ export const metadata: Metadata = {
   description: "Science-native discovery and validation product demo.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const currentUser = await getSessionUser();
+
   return (
     <html
       lang="en"
       className={`${plexSans.variable} ${plexMono.variable} h-full`}
     >
       <body className="min-h-full">
-        <AppShell>{children}</AppShell>
+        <AppShell currentUser={currentUser}>{children}</AppShell>
       </body>
     </html>
   );

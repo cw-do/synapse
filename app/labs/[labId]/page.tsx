@@ -3,7 +3,7 @@ import { LabMetricsStrip } from "@/components/labs/lab-metrics-strip";
 import { LabProfileHero } from "@/components/labs/lab-profile-hero";
 import { LabProfileSidebar } from "@/components/labs/lab-profile-sidebar";
 import { LabPublicationsPanel } from "@/components/labs/lab-publications-panel";
-import { getAnalyticsForEntity, getLabById, getLabDetailById, getPapersByLabId } from "@/lib/data/selectors";
+import { getAnalyticsForEntityDb, getLabByIdDb, getLabDetailByIdDb, getPapersByLabIdDb } from "@/lib/db/queries";
 
 type LabPageProps = {
   params: Promise<{
@@ -13,15 +13,15 @@ type LabPageProps = {
 
 export default async function LabProfilePage({ params }: LabPageProps) {
   const { labId } = await params;
-  const lab = getLabById(labId);
+  const lab = await getLabByIdDb(labId);
 
   if (!lab) {
     notFound();
   }
 
-  const detail = getLabDetailById(lab.id);
-  const labPapers = getPapersByLabId(lab.id);
-  const metrics = getAnalyticsForEntity("lab", lab.id);
+  const detail = await getLabDetailByIdDb(lab.id);
+  const labPapers = await getPapersByLabIdDb(lab.id);
+  const metrics = await getAnalyticsForEntityDb("lab", lab.id);
 
   return (
     <section className="space-y-6">

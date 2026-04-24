@@ -1,3 +1,4 @@
+import { updateModerationCaseAction } from "@/app/admin/moderation/actions";
 import { Chip } from "@/components/ui/chip";
 import { ListRow } from "@/components/ui/list-row";
 import { PanelHeader, SurfacePanel } from "@/components/ui/surface-panel";
@@ -6,9 +7,15 @@ import type { ModerationCase, ModerationSupportSeed } from "@/lib/data/types";
 type ModerationSidebarProps = {
   selectedCase: ModerationCase | undefined;
   support: ModerationSupportSeed;
+  auditTrail?: Array<{
+    actionType: string;
+    note: string | null;
+    createdAtLabel: string;
+    nextStatus: string;
+  }>;
 };
 
-export function ModerationSidebar({ selectedCase, support }: ModerationSidebarProps) {
+export function ModerationSidebar({ selectedCase, support, auditTrail = [] }: ModerationSidebarProps) {
   return (
     <aside className="space-y-5">
       <SurfacePanel>
@@ -75,19 +82,50 @@ export function ModerationSidebar({ selectedCase, support }: ModerationSidebarPr
               </div>
             </div>
             <p className="text-sm leading-7 text-muted">{selectedCase.notes}</p>
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white"
-              >
-                Escalate review
-              </button>
-              <button
-                type="button"
-                className="rounded-full border border-border-strong bg-white px-4 py-2 text-sm font-semibold text-foreground"
-              >
-                Request revision
-              </button>
+            <form action={updateModerationCaseAction} className="space-y-3 rounded-[22px] border border-border bg-white p-4">
+              <input type="hidden" name="caseId" value={selectedCase.id} />
+              <textarea
+                name="note"
+                rows={3}
+                defaultValue={selectedCase.notes}
+                className="w-full rounded-[16px] border border-border bg-surface px-4 py-3 text-sm leading-7"
+                placeholder="Add reviewer note"
+              />
+              <div className="flex flex-wrap gap-2">
+                {[
+                  ["escalate", "Escalate review"],
+                  ["request_revision", "Request revision"],
+                  ["remove", "Remove content"],
+                  ["resolve", "Resolve case"],
+                ].map(([value, label]) => (
+                  <button
+                    key={value}
+                    type="submit"
+                    name="actionType"
+                    value={value}
+                    className={value === "escalate" ? "rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white" : "rounded-full border border-border-strong bg-white px-4 py-2 text-sm font-semibold text-foreground"}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </form>
+            <div className="rounded-[22px] border border-border bg-white p-4">
+              <div className="text-sm font-semibold text-foreground">Audit trail</div>
+              <div className="mt-3 space-y-3">
+                {auditTrail.length ? (
+                  auditTrail.map((item) => (
+                    <ListRow
+                      key={`${item.actionType}-${item.createdAtLabel}-${item.nextStatus}`}
+                      title={item.actionType}
+                      meta={`${item.createdAtLabel} / ${item.nextStatus}`}
+                      description={item.note ?? undefined}
+                    />
+                  ))
+                ) : (
+                  <p className="text-sm leading-7 text-muted">No moderator actions have been recorded yet.</p>
+                )}
+              </div>
             </div>
           </div>
         ) : (

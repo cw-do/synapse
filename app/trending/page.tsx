@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { getTrendingPapers } from "@/lib/data/selectors";
+import { getTrendingPapersDb } from "@/lib/db/queries";
 
-export default function TrendingPage() {
-  const papers = getTrendingPapers();
+export default async function TrendingPage() {
+  const papers = await getTrendingPapersDb();
 
   return (
     <section className="page-stack">
@@ -10,7 +10,7 @@ export default function TrendingPage() {
         <p className="text-sm font-semibold uppercase tracking-[0.24em] text-accent">Trending</p>
         <h1 className="mt-3 text-3xl font-semibold tracking-tight">Trending Research</h1>
         <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
-          Helper route backed by the same paper seed data used in the main discovery feed.
+          Database-backed trending feed for the research stories currently driving views and discussion.
         </p>
       </div>
       {papers.map((paper) => (

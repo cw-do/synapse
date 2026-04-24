@@ -245,3 +245,15 @@ Decision:
 
 Impact:
 The product now has a real account foundation that later upload ownership, comments, favorites, playlists, and lab management can attach to without changing architecture again.
+
+## 2026-04-23 - Phases 16-25 production route conversion
+Context:
+The app needed to move from a mostly demo-backed shell into real persisted product flows for profiles, labs, uploads, comments, discovery, analytics, moderation, and deployment operations.
+
+Decision:
+- Kept the existing route structure but swapped the core product surfaces onto Postgres-backed queries with seed-data fallback only where a route would otherwise go blank
+- Added real settings-driven profile/CV CRUD, lab membership management, upload job processing, threaded comments, favorites, playlists, search/filtering, analytics event capture, and moderation audit actions inside the single Next.js app
+- Added a second migration for comment reactions and moderation action records, plus explicit backup/restore and migration-on-deploy scripts for the Compose stack
+
+Impact:
+Most user-facing routes now operate on real persisted data and authenticated actions, while local deployment and recovery procedures are documented well enough to support production-style operation on a single VPS.

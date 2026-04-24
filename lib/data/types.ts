@@ -4,7 +4,7 @@ export type PaperSourceType = "uploaded" | "bioRxiv" | "arXiv" | "journal";
 export type ShortStatus = "draft" | "ready" | "published";
 export type ShortStyle = "default" | "clean" | "bold" | "illustrated";
 export type AnalyticsEntityType = "author" | "paper" | "lab" | "global";
-export type ModerationContentType = "paper" | "short" | "comment" | "account";
+export type ModerationContentType = "paper" | "short" | "comment" | "account" | "lab" | "playlist";
 export type ModerationSeverity = "low" | "medium" | "high";
 export type ModerationReasonCategory =
   | "Misinformation Risk"
@@ -79,6 +79,7 @@ export type Paper = {
   id: string;
   title: string;
   slug: string;
+  status?: "draft" | "processing" | "published" | "failed" | "archived";
   authors: string[];
   authorIds: string[];
   institution: string;
@@ -118,6 +119,7 @@ export type Short = {
 export type Comment = {
   id: string;
   paperId: string;
+  authorUserId?: string;
   authorName: string;
   authorRoleLabel: string;
   authorAffiliation: string;
@@ -127,10 +129,13 @@ export type Comment = {
   expertBadge: boolean;
   authorResponse: boolean;
   highlighted: boolean;
+  status?: "visible" | "hidden" | "removed";
   replyToId: string | null;
   likes: number;
   dislikes: number;
   replies: number;
+  likedByCurrentUser?: boolean;
+  dislikedByCurrentUser?: boolean;
 };
 
 export type AnalyticsMetricSet = {

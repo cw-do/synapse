@@ -17,8 +17,8 @@ export function ModerationFilters({ filters }: ModerationFiltersProps) {
         ))}
       </div>
       <p className="mt-4 text-sm leading-6 text-muted">
-        Filters stay static in the demo, but the seeded queue is organized to show urgency,
-        framing risk, conduct issues, and account abuse.
+        Filters map onto persisted moderation states so reviewers can separate triage,
+        active review, and action-needed cases without leaving the queue.
       </p>
     </SurfacePanel>
   );

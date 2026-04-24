@@ -1,14 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
+import { addToPlaylistAction, toggleFavoriteAction } from "@/app/actions/engagement";
 import { Chip } from "@/components/ui/chip";
 import type { Paper, Short } from "@/lib/data/types";
 
 type DiscoverFeedCardProps = {
   paper: Paper;
   short?: Short;
+  isFavorited?: boolean;
+  playlists?: Array<{
+    id: string;
+    title: string;
+  }>;
 };
 
-export function DiscoverFeedCard({ paper, short }: DiscoverFeedCardProps) {
+export function DiscoverFeedCard({ paper, short, isFavorited = false, playlists = [] }: DiscoverFeedCardProps) {
   return (
     <article className="surface-card overflow-hidden rounded-[30px]">
       <div className="grid gap-0 md:grid-cols-[205px_minmax(0,1fr)]">
@@ -95,12 +101,33 @@ export function DiscoverFeedCard({ paper, short }: DiscoverFeedCardProps) {
             >
               View Author
             </Link>
-            <button
-              type="button"
-              className="rounded-full border border-border bg-surface px-5 py-3 text-sm font-semibold text-muted transition hover:border-border-strong hover:text-foreground"
-            >
-              Save
-            </button>
+            <form action={toggleFavoriteAction}>
+              <input type="hidden" name="paperSlug" value={paper.slug} />
+              <button
+                type="submit"
+                className="rounded-full border border-border bg-surface px-5 py-3 text-sm font-semibold text-muted transition hover:border-border-strong hover:text-foreground"
+              >
+                {isFavorited ? "Favorited" : "Favorite"}
+              </button>
+            </form>
+            {playlists.length ? (
+              <form action={addToPlaylistAction} className="flex flex-wrap gap-2">
+                <input type="hidden" name="paperSlug" value={paper.slug} />
+                <select name="playlistId" className="rounded-full border border-border bg-surface px-4 py-3 text-sm font-semibold text-muted">
+                  {playlists.map((playlist) => (
+                    <option key={playlist.id} value={playlist.id}>
+                      {playlist.title}
+                    </option>
+                  ))}
+                </select>
+                <button
+                  type="submit"
+                  className="rounded-full border border-border bg-surface px-5 py-3 text-sm font-semibold text-muted transition hover:border-border-strong hover:text-foreground"
+                >
+                  Playlist
+                </button>
+              </form>
+            ) : null}
           </div>
         </div>
       </div>

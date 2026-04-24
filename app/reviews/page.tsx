@@ -1,8 +1,10 @@
 import Link from "next/link";
-import { getReviewHighlights } from "@/lib/data/selectors";
+import { getDiscoverFeedPapersDb } from "@/lib/db/queries";
+import { getCommentsForPaperDb } from "@/lib/db/queries";
 
-export default function ReviewsPage() {
-  const comments = getReviewHighlights();
+export default async function ReviewsPage() {
+  const papers = await getDiscoverFeedPapersDb();
+  const comments = (await Promise.all(papers.map((paper) => getCommentsForPaperDb(paper.slug)))).flat().filter((comment) => comment.highlighted);
 
   return (
     <section className="page-stack">
@@ -10,7 +12,7 @@ export default function ReviewsPage() {
         <p className="text-sm font-semibold uppercase tracking-[0.24em] text-accent">Reviews</p>
         <h1 className="mt-3 text-3xl font-semibold tracking-tight">Review Highlights</h1>
         <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
-          Highlighted critique and author response excerpts seeded from paper discussions.
+          Highlighted critique and author responses pulled from persisted paper discussions.
         </p>
       </div>
       {comments.map((comment) => (

@@ -11,8 +11,8 @@ export function ModerationHero({ queueSize, urgentCases }: ModerationHeroProps) 
           <p className="text-sm font-semibold uppercase tracking-[0.24em] text-accent">Trust and Moderation</p>
           <h1 className="mt-4 text-4xl font-semibold tracking-tight">Admin Review Queue</h1>
           <p className="mt-4 text-base leading-7 text-muted">
-            A deterministic moderation command center for reviewing flagged papers, shorts,
-            comments, and accounts with clear severity, status, and action context.
+            A persisted moderation command center for reviewing flagged papers, comments,
+            accounts, labs, and playlists with clear severity, status, and audit context.
           </p>
         </div>
         <div className="grid gap-3 sm:grid-cols-3">

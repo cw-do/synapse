@@ -3,7 +3,8 @@
 import { redirect } from "next/navigation";
 import { eq, or } from "drizzle-orm";
 import { db } from "@/lib/db/client";
-import { authorProfiles, users } from "@/lib/db/schema";
+import { users } from "@/lib/db/schema";
+import { ensureAuthorProfileForUser } from "@/lib/auth/profile";
 import { hashPassword, verifyPassword } from "@/lib/auth/password";
 import { createSession, destroySession } from "@/lib/auth/session";
 
@@ -40,12 +41,7 @@ export async function signUpAction(formData: FormData) {
     })
     .returning({ id: users.id });
 
-  await db.insert(authorProfiles).values({
-    userId: createdUser.id,
-    fullName: displayName,
-    verified: false,
-    topics: [],
-  });
+  await ensureAuthorProfileForUser(createdUser.id);
 
   await createSession(createdUser.id);
   redirect("/settings");
@@ -78,6 +74,7 @@ export async function signInAction(formData: FormData) {
     redirect("/sign-in?error=credentials");
   }
 
+  await ensureAuthorProfileForUser(existingUser.id);
   await createSession(existingUser.id);
   redirect("/settings");
 }

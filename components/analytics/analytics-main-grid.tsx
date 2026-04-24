@@ -6,9 +6,14 @@ import type { AnalyticsSupportSeed } from "@/lib/data/types";
 
 type AnalyticsMainGridProps = {
   support: AnalyticsSupportSeed;
+  chartValues?: number[];
+  funnel?: Array<{
+    label: string;
+    value: string;
+  }>;
 };
 
-export function AnalyticsMainGrid({ support }: AnalyticsMainGridProps) {
+export function AnalyticsMainGrid({ support, chartValues, funnel }: AnalyticsMainGridProps) {
   return (
     <div className="space-y-6">
       <section className="grid gap-6 lg:grid-cols-2">
@@ -17,7 +22,7 @@ export function AnalyticsMainGrid({ support }: AnalyticsMainGridProps) {
           description="Primary traffic movement across the selected period."
         >
           <div className="flex h-56 items-end gap-3 rounded-xl bg-linear-to-r from-accent-soft via-white to-teal-soft px-5 py-4">
-            {[32, 48, 44, 62, 58, 74, 68, 83, 76, 92, 88, 100].map((value, index) => (
+            {(chartValues ?? [32, 48, 44, 62, 58, 74, 68, 83, 76, 92, 88, 100]).map((value, index) => (
               <div key={value + index} className="flex-1 rounded-t-full bg-accent/80" style={{ height: `${value}%` }} />
             ))}
           </div>
@@ -26,12 +31,12 @@ export function AnalyticsMainGrid({ support }: AnalyticsMainGridProps) {
         <SurfacePanel>
           <PanelHeader title="Watch to Read Funnel" />
           <div className="mt-4 space-y-3">
-            {[
-              ["Short views", "100%"],
-              ["Full preview watches", "64%"],
-              ["Paper opens", "38%"],
-              ["Read-through completion", "22%"],
-            ].map(([label, value]) => (
+            {(funnel ?? [
+              { label: "Short views", value: "100%" },
+              { label: "Full preview watches", value: "64%" },
+              { label: "Paper opens", value: "38%" },
+              { label: "Read-through completion", value: "22%" },
+            ]).map(({ label, value }) => (
               <ListRow key={label} title={value} meta={label} />
             ))}
           </div>

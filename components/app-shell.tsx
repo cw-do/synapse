@@ -3,14 +3,18 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import { Bell, FlaskConical, Home, LineChart, Save, Search, ShieldCheck, TrendingUp, Upload, UserRound, Users } from "lucide-react";
+import { Bell, FlaskConical, FolderKanban, Home, LineChart, Search, Settings, ShieldCheck, Star, TrendingUp, Upload, UserRound, Users } from "lucide-react";
 import { adminSideNavLinks, primarySideNavLinks, topNavLinks, workspaceSideNavLinks, type NavigationLink } from "@/lib/navigation";
 
 type AppShellProps = {
   children: ReactNode;
+  currentUser: {
+    displayName: string;
+    username: string;
+  } | null;
 };
 
-export function AppShell({ children }: AppShellProps) {
+export function AppShell({ children, currentUser }: AppShellProps) {
   const pathname = usePathname();
   const showAdminSection = pathname.startsWith("/admin/moderation");
   const isAuthRoute = pathname === "/sign-in" || pathname === "/sign-up";
@@ -75,8 +79,8 @@ export function AppShell({ children }: AppShellProps) {
                 <UserRound size={18} />
               </div>
               <div className="hidden pr-2 sm:block">
-                <div className="text-sm font-medium">Account</div>
-                <div className="text-xs text-muted">Profile settings</div>
+                <div className="text-sm font-medium">{currentUser?.displayName ?? "Account"}</div>
+                <div className="text-xs text-muted">{currentUser ? `@${currentUser.username}` : "Profile settings"}</div>
               </div>
             </Link>
           </div>
@@ -91,7 +95,7 @@ export function AppShell({ children }: AppShellProps) {
                 Navigation
               </p>
               <p className="mt-2 text-sm leading-6 text-muted">
-                Demo routes grouped for discovery, workspace flows, and trust operations.
+                Core routes grouped for discovery, workspace flows, and trust operations.
               </p>
             </div>
 
@@ -113,8 +117,8 @@ export function AppShell({ children }: AppShellProps) {
               </p>
               <p className="mt-2 text-sm leading-6 text-muted">
                 {showAdminSection
-                  ? "Moderation stays simulation-only, but the queue, actions, and policy context are structured like a real operations surface."
-                  : "All routes run on deterministic seed data so the product story stays stable across local runs and VPS demos."}
+                  ? "Moderation actions now persist queue status changes and audit records for reviewer follow-through."
+                  : "Core routes now prefer persisted Postgres data, with seed content remaining only as fallback while the remaining production surfaces are finished."}
               </p>
             </div>
           </div>
@@ -129,10 +133,12 @@ export function AppShell({ children }: AppShellProps) {
 const iconMap = {
   analytics: LineChart,
   discover: Home,
+  favorites: Star,
   following: Users,
   moderation: ShieldCheck,
+  playlists: FolderKanban,
   reviews: TrendingUp,
-  saved: Save,
+  settings: Settings,
   trending: TrendingUp,
   upload: Upload,
 };

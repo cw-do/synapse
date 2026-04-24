@@ -37,6 +37,7 @@ export const uploadJobStepEnum = pgEnum("upload_job_step", [
   "generate_preview",
 ]);
 export const commentStatusEnum = pgEnum("comment_status", ["visible", "hidden", "removed"]);
+export const commentReactionTypeEnum = pgEnum("comment_reaction_type", ["like", "dislike"]);
 export const followTargetTypeEnum = pgEnum("follow_target_type", ["user", "author", "lab"]);
 export const analyticsEntityTypeEnum = pgEnum("analytics_entity_type", ["paper", "author", "lab", "playlist", "comment"]);
 export const analyticsEventTypeEnum = pgEnum("analytics_event_type", [
@@ -70,6 +71,16 @@ export const moderationStatusEnum = pgEnum("moderation_status", [
   "escalated",
   "action_needed",
   "resolved",
+]);
+export const moderationActionTypeEnum = pgEnum("moderation_action_type", [
+  "approve",
+  "request_revision",
+  "remove",
+  "escalate",
+  "assign_reviewer",
+  "hold_publication",
+  "export_evidence",
+  "resolve",
 ]);
 
 const createdAt = timestamp("created_at", { withTimezone: true }).defaultNow().notNull();
@@ -290,6 +301,24 @@ export const comments = pgTable("comments", {
   updatedAt,
 });
 
+export const commentReactions = pgTable(
+  "comment_reactions",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    commentId: uuid("comment_id")
+      .references(() => comments.id, { onDelete: "cascade" })
+      .notNull(),
+    userId: uuid("user_id")
+      .references(() => users.id, { onDelete: "cascade" })
+      .notNull(),
+    reactionType: commentReactionTypeEnum("reaction_type").notNull(),
+    createdAt,
+  },
+  (table) => ({
+    userCommentIdx: uniqueIndex("comment_reactions_user_comment_unique").on(table.userId, table.commentId),
+  }),
+);
+
 export const favorites = pgTable("favorites", {
   id: uuid("id").defaultRandom().primaryKey(),
   userId: uuid("user_id")
@@ -375,4 +404,17 @@ export const moderationCases = pgTable("moderation_cases", {
   reportCount: integer("report_count").default(0).notNull(),
   createdAt,
   updatedAt,
+});
+
+export const moderationActions = pgTable("moderation_actions", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  caseId: uuid("case_id")
+    .references(() => moderationCases.id, { onDelete: "cascade" })
+    .notNull(),
+  moderatorUserId: uuid("moderator_user_id").references(() => users.id, { onDelete: "set null" }),
+  actionType: moderationActionTypeEnum("action_type").notNull(),
+  previousStatus: moderationStatusEnum("previous_status").notNull(),
+  nextStatus: moderationStatusEnum("next_status").notNull(),
+  note: text("note"),
+  createdAt,
 });

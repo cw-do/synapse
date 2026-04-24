@@ -1,3 +1,4 @@
+import { updateModerationCaseAction } from "@/app/admin/moderation/actions";
 import { Chip } from "@/components/ui/chip";
 import { ListRow } from "@/components/ui/list-row";
 import { SimpleTable } from "@/components/ui/simple-table";
@@ -6,6 +7,7 @@ import type { ModerationCase } from "@/lib/data/types";
 
 type ModerationQueueProps = {
   cases: ModerationCase[];
+  selectedCaseId?: string;
 };
 
 const severityToneMap = {
@@ -16,7 +18,7 @@ const severityToneMap = {
 
 const actions = ["Approve", "Request Revision", "Remove", "Escalate"];
 
-export function ModerationQueue({ cases }: ModerationQueueProps) {
+export function ModerationQueue({ cases, selectedCaseId }: ModerationQueueProps) {
   return (
     <SurfacePanel>
       <PanelHeader title="Main Queue" />
@@ -33,7 +35,9 @@ export function ModerationQueue({ cases }: ModerationQueueProps) {
             cells: {
               content: (
                 <div>
-                  <div className="font-medium text-foreground">{item.contentTitle}</div>
+                  <a href={`/admin/moderation?case=${item.id}`} className={`font-medium ${selectedCaseId === item.id ? "text-accent" : "text-foreground"}`}>
+                    {item.contentTitle}
+                  </a>
                   <div className="mt-1 text-xs text-muted">
                     {item.contentType} / {item.contentOwner} / {item.reasonCategory}
                   </div>
@@ -59,14 +63,23 @@ export function ModerationQueue({ cases }: ModerationQueueProps) {
             aside={
               <div className="flex flex-wrap gap-2">
                 {actions.map((action) => (
-                  <button
-                    key={action}
-                    type="button"
-                    className="rounded-full border border-border-strong bg-white px-3 py-2 text-xs font-semibold text-foreground transition hover:border-accent hover:text-accent"
-                  >
-                    {action}
-                  </button>
+                  <form key={action} action={updateModerationCaseAction}>
+                    <input type="hidden" name="caseId" value={item.id} />
+                    <input type="hidden" name="actionType" value={action.toLowerCase().replaceAll(" ", "_")} />
+                    <button
+                      type="submit"
+                      className="rounded-full border border-border-strong bg-white px-3 py-2 text-xs font-semibold text-foreground transition hover:border-accent hover:text-accent"
+                    >
+                      {action}
+                    </button>
+                  </form>
                 ))}
+                <a
+                  href={`/admin/moderation?case=${item.id}`}
+                  className="rounded-full border border-border-strong bg-white px-3 py-2 text-xs font-semibold text-foreground transition hover:border-accent hover:text-accent"
+                >
+                  Review
+                </a>
               </div>
             }
           />

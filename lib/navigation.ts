@@ -1,10 +1,12 @@
 export type NavigationIcon =
   | "analytics"
   | "discover"
+  | "favorites"
   | "following"
   | "moderation"
+  | "playlists"
   | "reviews"
-  | "saved"
+  | "settings"
   | "trending"
   | "upload";
 
@@ -26,13 +28,15 @@ export const primarySideNavLinks: NavigationLink[] = [
   { href: "/discover", label: "Home", icon: "discover", matchPrefix: "/discover" },
   { href: "/trending", label: "Trending", icon: "trending", matchPrefix: "/trending" },
   { href: "/following", label: "Following", icon: "following", matchPrefix: "/following" },
-  { href: "/saved", label: "Saved", icon: "saved", matchPrefix: "/saved" },
+  { href: "/favorites", label: "Favorites", icon: "favorites", matchPrefix: "/favorites" },
   { href: "/reviews", label: "Reviews", icon: "reviews", matchPrefix: "/reviews" },
 ];
 
 export const workspaceSideNavLinks: NavigationLink[] = [
   { href: "/upload", label: "Upload", icon: "upload", matchPrefix: "/upload" },
   { href: "/analytics", label: "Analytics", icon: "analytics", matchPrefix: "/analytics" },
+  { href: "/playlists", label: "Playlists", icon: "playlists", matchPrefix: "/playlists" },
+  { href: "/settings", label: "Settings", icon: "settings", matchPrefix: "/settings" },
 ];
 
 export const adminSideNavLinks: NavigationLink[] = [
